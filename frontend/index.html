@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VMT | Vulnerability Management Tool</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-gray-50 flex h-screen overflow-hidden">
+
+    <!-- Sidebar -->
+    <aside class="w-64 bg-slate-900 text-white flex flex-col">
+        <div class="p-6 text-2xl font-bold border-b border-slate-800 flex items-center">
+            <i class="fas fa-shield-alt text-blue-500 mr-3"></i> VMT
+        </div>
+        <nav class="flex-1 p-4 space-y-2">
+            <a href="#" class="flex items-center p-3 rounded-lg bg-blue-600 text-white hover:bg-blue-700">
+                <i class="fas fa-chart-pie mr-3"></i> Dashboard
+            </a>
+            <a href="#" class="flex items-center p-3 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-white transition">
+                <i class="fas fa-server mr-3"></i> Assets
+            </a>
+            <a href="#" class="flex items-center p-3 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-white transition">
+                <i class="fas fa-bug mr-3"></i> Vulnerabilities
+            </a>
+            <a href="#" class="flex items-center p-3 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-white transition">
+                <i class="fas fa-tasks mr-3"></i> Remediation
+            </a>
+            <a href="#" class="flex items-center p-3 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-white transition">
+                <i class="fas fa-file-contract mr-3"></i> Compliance
+            </a>
+        </nav>
+        <div class="p-4 border-t border-slate-800">
+            <div class="flex items-center text-slate-400">
+                <i class="fas fa-user-circle text-2xl mr-2"></i>
+                <span class="text-sm">Admin User</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col overflow-y-auto">
+        <!-- Top Nav -->
+        <header class="h-16 bg-white border-b flex items-center justify-between px-8">
+            <h2 class="text-xl font-semibold text-gray-800">Security Overview</h2>
+            <div class="flex items-center space-x-4">
+                <button class="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-700 transition">
+                    <i class="fas fa-plus mr-2"></i> New Scan
+                </button>
+            </div>
+        </header>
+
+        <!-- Dashboard Content -->
+        <div class="p-8 space-y-8">
+            <!-- Stats Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                    <div class="text-gray-400 text-sm font-medium">Total Vulnerabilities</div>
+                    <div class="text-3xl font-bold text-gray-900 mt-1">1,284</div>
+                    <div class="text-red-500 text-xs mt-2 font-medium">
+                        <i class="fas fa-arrow-up mr-1"></i> 12% from last week
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                    <div class="text-gray-400 text-sm font-medium">Critical Findings</div>
+                    <div class="text-3xl font-bold text-red-600 mt-1">42</div>
+                    <div class="text-gray-400 text-xs mt-2">Needs immediate action</div>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                    <div class="text-gray-400 text-sm font-medium">Compliance Score</div>
+                    <div class="text-3xl font-bold text-green-600 mt-1">94%</div>
+                    <div class="text-green-500 text-xs mt-2 font-medium">ISO 27001 Ready</div>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                    <div class="text-gray-400 text-sm font-medium">Mean Time to Remediate</div>
+                    <div class="text-3xl font-bold text-gray-900 mt-1">4.2d</div>
+                    <div class="text-blue-500 text-xs mt-2 font-medium">
+                        <i class="fas fa-arrow-down mr-1"></i> 0.8d improved
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Vulnerabilities Table -->
+            <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+                <div class="p-6 border-b flex items-center justify-between">
+                    <h3 class="text-lg font-semibold text-gray-800">Recent Findings</h3>
+                    <button class="text-blue-600 hover:underline text-sm font-medium">View All</button>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left">
+                        <thead class="bg-gray-50 text-gray-500 uppercase text-xs">
+                            <tr>
+                                <th class="px-6 py-4 font-semibold text-center">Severity</th>
+                                <th class="px-6 py-4 font-semibold">Vulnerability</th>
+                                <th class="px-6 py-4 font-semibold">Asset</th>
+                                <th class="px-6 py-4 font-semibold">Status</th>
+                                <th class="px-6 py-4 font-semibold">Standard</th>
+                                <th class="px-6 py-4 font-semibold">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-100">
+                            <tr>
+                                <td class="px-6 py-4 text-center">
+                                    <span class="px-2 py-1 rounded-md text-[10px] font-bold bg-red-100 text-red-700 uppercase">Critical</span>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="font-medium text-gray-900">Log4Shell RCE</div>
+                                    <div class="text-gray-400 text-xs">CVE-2021-44228</div>
+                                </td>
+                                <td class="px-6 py-4 text-gray-600 text-sm">prod-api-cluster-01</td>
+                                <td class="px-6 py-4">
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-800">
+                                        Open
+                                    </span>
+                                </td>
+                                <td class="px-6 py-4 text-gray-500 text-sm">ISO A.12.6.1</td>
+                                <td class="px-6 py-4">
+                                    <button class="text-slate-400 hover:text-blue-600"><i class="fas fa-ellipsis-h"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 text-center">
+                                    <span class="px-2 py-1 rounded-md text-[10px] font-bold bg-orange-100 text-orange-700 uppercase">High</span>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="font-medium text-gray-900">Spring4Shell</div>
+                                    <div class="text-gray-400 text-xs">CVE-2022-22965</div>
+                                </td>
+                                <td class="px-6 py-4 text-gray-600 text-sm">web-gateway-uk</td>
+                                <td class="px-6 py-4">
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                                        In Progress
+                                    </span>
+                                </td>
+                                <td class="px-6 py-4 text-gray-500 text-sm">PCI DSS 6.1</td>
+                                <td class="px-6 py-4">
+                                    <button class="text-slate-400 hover:text-blue-600"><i class="fas fa-ellipsis-h"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 text-center">
+                                    <span class="px-2 py-1 rounded-md text-[10px] font-bold bg-blue-100 text-blue-700 uppercase">Medium</span>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="font-medium text-gray-900">SSH Weak Cipher</div>
+                                    <div class="text-gray-400 text-xs">Policy-SSH-001</div>
+                                </td>
+                                <td class="px-6 py-4 text-gray-600 text-sm">db-server-04</td>
+                                <td class="px-6 py-4">
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                                        Verified
+                                    </span>
+                                </td>
+                                <td class="px-6 py-4 text-gray-500 text-sm">SOC 2 CC7.1</td>
+                                <td class="px-6 py-4">
+                                    <button class="text-slate-400 hover:text-blue-600"><i class="fas fa-ellipsis-h"></i></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Dashboard Charts Demo Row -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 pb-8">
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4">Vulnerability Trends</h3>
+                    <div class="h-64 flex items-end justify-between space-x-2">
+                        <div class="bg-red-200 w-full rounded-t" style="height: 40%"></div>
+                        <div class="bg-red-300 w-full rounded-t" style="height: 60%"></div>
+                        <div class="bg-red-400 w-full rounded-t" style="height: 45%"></div>
+                        <div class="bg-red-500 w-full rounded-t" style="height: 80%"></div>
+                        <div class="bg-red-600 w-full rounded-t" style="height: 55%"></div>
+                        <div class="bg-red-700 w-full rounded-t" style="height: 90%"></div>
+                        <div class="bg-red-500 w-full rounded-t" style="height: 70%"></div>
+                    </div>
+                    <div class="flex justify-between mt-2 text-xs text-gray-400 px-1">
+                        <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4">Compliance Status</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span class="text-gray-600 font-medium">ISO 27001</span>
+                                <span class="text-gray-400">92%</span>
+                            </div>
+                            <div class="w-full bg-gray-100 rounded-full h-2">
+                                <div class="bg-green-500 h-2 rounded-full" style="width: 92%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span class="text-gray-600 font-medium">SOC 2 Type II</span>
+                                <span class="text-gray-400">85%</span>
+                            </div>
+                            <div class="w-full bg-gray-100 rounded-full h-2">
+                                <div class="bg-blue-500 h-2 rounded-full" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span class="text-gray-600 font-medium">PCI DSS 4.0</span>
+                                <span class="text-gray-400">78%</span>
+                            </div>
+                            <div class="w-full bg-gray-100 rounded-full h-2">
+                                <div class="bg-orange-500 h-2 rounded-full" style="width: 78%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span class="text-gray-600 font-medium">GDPR</span>
+                                <span class="text-gray-400">100%</span>
+                            </div>
+                            <div class="w-full bg-gray-100 rounded-full h-2">
+                                <div class="bg-green-600 h-2 rounded-full" style="width: 100%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Simple interactivity for demo
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', () => {
+                console.log('Action triggered:', btn.innerText || 'Icon click');
+            });
+        });
+    </script>
+</body>
+</html>
